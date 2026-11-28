@@ -20,6 +20,11 @@ check(result.versus['A|D'].w===2&&result.versus['D|A'].l===2,'Head-to-head stats
 check(!/provisional|three games to qualify/i.test(client),'No provisional labels');
 check(client.includes("slots=g?participants(g):['','','','']"),'New games are blank; edits keep players');
 check(client.includes("team=st.partnership.find(([id,s])=>s.w+s.l>0)"),'Featured leaders qualify from first game');
+check(routes.routeHash(t,'home','',true)==='#/clubhouse/'+t,'Clubhouse URL');
+check(routes.parseRoute('#/clubhouse/'+t+'/standings').page==='standings','Clubhouse deep link');
+check(client.includes('trip_id:gameTrip||null'),'Casual game passes null trip');
+check(client.includes('Choose identity'),'Explicit historical player mapping');
+check(source.includes('WHERE clubhouse_id=? AND id=?'),'Clubhouse-scoped game writes');
 return passed;
 };
 const source=readFileSync(new URL('../src/worker.js',import.meta.url),'utf8');
