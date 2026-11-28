@@ -41,3 +41,5 @@ Cloudflare D1 is the source of truth for trips, players, and games. Deployments 
 ## Current workflow
 
 Direct commits to main trigger Cloudflare Workers Builds, configured to run `node scripts/check.mjs` and `node scripts/deploy.mjs`. Native build verification is pending. Manual deployment from the exact GitHub commit remains the fallback. No PRs.
+
+Native build troubleshooting: production builds run on pushes to `main`, including documentation changes.
